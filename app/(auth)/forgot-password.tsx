@@ -4,13 +4,14 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import Colors from '@/constants/colors';
+import { useSettings } from '@/lib/settings-context';
 import { resetPassword } from '@/lib/storage';
 
 export default function ForgotPasswordScreen() {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const { colors } = useSettings();
   const insets = useSafeAreaInsets();
 
   const handleReset = async () => {
@@ -32,20 +33,20 @@ export default function ForgotPasswordScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
-        contentContainerStyle={[styles.container, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 20), paddingBottom: insets.bottom + (Platform.OS === 'web' ? 34 : 20) }]}
+        contentContainerStyle={[styles.container, { backgroundColor: colors.background, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 20), paddingBottom: insets.bottom + (Platform.OS === 'web' ? 34 : 20) }]}
         keyboardShouldPersistTaps="handled"
       >
         <Pressable style={styles.backButton} onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color={Colors.dark.text} />
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
         </Pressable>
 
         {sent ? (
           <View style={styles.sentContainer}>
             <View style={styles.checkCircle}>
-              <Ionicons name="checkmark" size={40} color={Colors.dark.tint} />
+              <Ionicons name="checkmark" size={40} color={colors.tint} />
             </View>
-            <Text style={styles.title}>Check your email</Text>
-            <Text style={styles.subtitle}>
+            <Text style={[styles.title, { color: colors.text }]}>Check your email</Text>
+            <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
               If an account exists with {email}, you will receive password reset instructions.
             </Text>
             <Pressable
@@ -60,19 +61,19 @@ export default function ForgotPasswordScreen() {
         ) : (
           <>
             <View style={styles.header}>
-              <Text style={styles.title}>Reset Password</Text>
-              <Text style={styles.subtitle}>
+              <Text style={[styles.title, { color: colors.text }]}>Reset Password</Text>
+              <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
                 Enter your email address and we'll send you instructions to reset your password.
               </Text>
             </View>
 
             <View style={styles.form}>
-              <View style={styles.inputWrapper}>
-                <Ionicons name="mail-outline" size={20} color={Colors.dark.textMuted} style={styles.inputIcon} />
+              <View style={[styles.inputWrapper, { backgroundColor: colors.inputBg, borderColor: colors.inputBorder }]}>
+                <Ionicons name="mail-outline" size={20} color={colors.textMuted} style={styles.inputIcon} />
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, { color: colors.text }]}
                   placeholder="Email address"
-                  placeholderTextColor={Colors.dark.textMuted}
+                  placeholderTextColor={colors.textMuted}
                   value={email}
                   onChangeText={setEmail}
                   keyboardType="email-address"
@@ -101,7 +102,6 @@ export default function ForgotPasswordScreen() {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    backgroundColor: Colors.dark.background,
     paddingHorizontal: 24,
   },
   backButton: {
@@ -132,14 +132,12 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: 'Inter_700Bold',
     fontSize: 28,
-    color: Colors.dark.text,
     marginBottom: 6,
     textAlign: 'center',
   },
   subtitle: {
     fontFamily: 'Inter_400Regular',
     fontSize: 15,
-    color: Colors.dark.textSecondary,
     textAlign: 'center',
     lineHeight: 22,
   },
@@ -149,10 +147,8 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.dark.inputBg,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: Colors.dark.inputBorder,
     paddingHorizontal: 16,
     height: 54,
   },
@@ -163,7 +159,6 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: 'Inter_400Regular',
     fontSize: 16,
-    color: Colors.dark.text,
   },
   button: {
     borderRadius: 14,

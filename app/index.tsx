@@ -2,10 +2,11 @@ import { useEffect } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
 import { useAuth } from '@/lib/auth-context';
-import Colors from '@/constants/colors';
+import { useSettings } from '@/lib/settings-context';
 
 export default function IndexScreen() {
   const { isAuthenticated, isLoading } = useAuth();
+  const { colors } = useSettings();
 
   useEffect(() => {
     if (!isLoading) {
@@ -18,8 +19,8 @@ export default function IndexScreen() {
   }, [isLoading, isAuthenticated]);
 
   return (
-    <View style={styles.container}>
-      <ActivityIndicator size="large" color={Colors.dark.tint} />
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ActivityIndicator size="large" color={colors.tint} />
     </View>
   );
 }
@@ -27,7 +28,6 @@ export default function IndexScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.dark.background,
     justifyContent: 'center',
     alignItems: 'center',
   },

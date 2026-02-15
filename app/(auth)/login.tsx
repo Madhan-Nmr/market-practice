@@ -4,8 +4,8 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import Colors from '@/constants/colors';
 import { useAuth } from '@/lib/auth-context';
+import { useSettings } from '@/lib/settings-context';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -13,6 +13,7 @@ export default function LoginScreen() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
+  const { colors } = useSettings();
   const insets = useSafeAreaInsets();
 
   const handleLogin = async () => {
@@ -34,7 +35,7 @@ export default function LoginScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
-        contentContainerStyle={[styles.container, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 20), paddingBottom: insets.bottom + (Platform.OS === 'web' ? 34 : 20) }]}
+        contentContainerStyle={[styles.container, { backgroundColor: colors.background, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 20), paddingBottom: insets.bottom + (Platform.OS === 'web' ? 34 : 20) }]}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.header}>
@@ -43,17 +44,17 @@ export default function LoginScreen() {
               <Ionicons name="trending-up" size={32} color="#fff" />
             </LinearGradient>
           </View>
-          <Text style={styles.appName}>StockGuru Paper</Text>
-          <Text style={styles.tagline}>Practice stock trading risk-free</Text>
+          <Text style={[styles.appName, { color: colors.text }]}>StockGuru Paper</Text>
+          <Text style={[styles.tagline, { color: colors.textSecondary }]}>Practice stock trading risk-free</Text>
         </View>
 
         <View style={styles.form}>
-          <View style={styles.inputWrapper}>
-            <Ionicons name="mail-outline" size={20} color={Colors.dark.textMuted} style={styles.inputIcon} />
+          <View style={[styles.inputWrapper, { backgroundColor: colors.inputBg, borderColor: colors.inputBorder }]}>
+            <Ionicons name="mail-outline" size={20} color={colors.textMuted} style={styles.inputIcon} />
             <TextInput
-              style={styles.input}
+              style={[styles.input, { color: colors.text }]}
               placeholder="Email address"
-              placeholderTextColor={Colors.dark.textMuted}
+              placeholderTextColor={colors.textMuted}
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -62,23 +63,23 @@ export default function LoginScreen() {
             />
           </View>
 
-          <View style={styles.inputWrapper}>
-            <Ionicons name="lock-closed-outline" size={20} color={Colors.dark.textMuted} style={styles.inputIcon} />
+          <View style={[styles.inputWrapper, { backgroundColor: colors.inputBg, borderColor: colors.inputBorder }]}>
+            <Ionicons name="lock-closed-outline" size={20} color={colors.textMuted} style={styles.inputIcon} />
             <TextInput
-              style={styles.input}
+              style={[styles.input, { color: colors.text }]}
               placeholder="Password"
-              placeholderTextColor={Colors.dark.textMuted}
+              placeholderTextColor={colors.textMuted}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
             />
             <Pressable onPress={() => setShowPassword(!showPassword)} hitSlop={10}>
-              <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color={Colors.dark.textMuted} />
+              <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={20} color={colors.textMuted} />
             </Pressable>
           </View>
 
           <Pressable onPress={() => router.push('/(auth)/forgot-password')}>
-            <Text style={styles.forgotText}>Forgot password?</Text>
+            <Text style={[styles.forgotText, { color: colors.accent }]}>Forgot password?</Text>
           </Pressable>
 
           <Pressable
@@ -93,13 +94,13 @@ export default function LoginScreen() {
         </View>
 
         <View style={styles.footer}>
-          <Text style={styles.footerText}>{"Don't have an account? "}</Text>
+          <Text style={[styles.footerText, { color: colors.textSecondary }]}>{"Don't have an account? "}</Text>
           <Pressable onPress={() => router.push('/(auth)/register')}>
-            <Text style={styles.footerLink}>Sign Up</Text>
+            <Text style={[styles.footerLink, { color: colors.tint }]}>Sign Up</Text>
           </Pressable>
         </View>
 
-        <Text style={styles.disclaimer}>For educational purposes only. No real money involved.</Text>
+        <Text style={[styles.disclaimer, { color: colors.textMuted }]}>For educational purposes only. No real money involved.</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -108,7 +109,6 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
-    backgroundColor: Colors.dark.background,
     paddingHorizontal: 24,
     justifyContent: 'center',
   },
@@ -129,13 +129,11 @@ const styles = StyleSheet.create({
   appName: {
     fontFamily: 'Inter_700Bold',
     fontSize: 28,
-    color: Colors.dark.text,
     marginBottom: 6,
   },
   tagline: {
     fontFamily: 'Inter_400Regular',
     fontSize: 15,
-    color: Colors.dark.textSecondary,
   },
   form: {
     gap: 14,
@@ -144,10 +142,8 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.dark.inputBg,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: Colors.dark.inputBorder,
     paddingHorizontal: 16,
     height: 54,
   },
@@ -158,12 +154,10 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: 'Inter_400Regular',
     fontSize: 16,
-    color: Colors.dark.text,
   },
   forgotText: {
     fontFamily: 'Inter_500Medium',
     fontSize: 14,
-    color: Colors.dark.accent,
     textAlign: 'right',
   },
   loginButton: {
@@ -189,17 +183,14 @@ const styles = StyleSheet.create({
   footerText: {
     fontFamily: 'Inter_400Regular',
     fontSize: 14,
-    color: Colors.dark.textSecondary,
   },
   footerLink: {
     fontFamily: 'Inter_600SemiBold',
     fontSize: 14,
-    color: Colors.dark.tint,
   },
   disclaimer: {
     fontFamily: 'Inter_400Regular',
     fontSize: 12,
-    color: Colors.dark.textMuted,
     textAlign: 'center',
   },
 });
