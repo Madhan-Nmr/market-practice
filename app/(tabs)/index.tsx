@@ -28,7 +28,7 @@ export default function DashboardScreen() {
     let totalValue = 0;
     let totalPnL = 0;
     for (const item of items) {
-      const { price, change } = getStockPrice(item.symbol);
+      const { price, change } = await getStockPrice(item.symbol);
       totalValue += price * item.quantity;
       totalPnL += change * item.quantity;
     }

@@ -22,6 +22,7 @@ export interface PortfolioItem {
   stockName: string;
   quantity: number;
   avgPrice: number;
+  type: "intraday" | "delivery";
 }
 
 export interface Transaction {
@@ -34,6 +35,7 @@ export interface Transaction {
   price: number;
   total: number;
   timestamp: string;
+  type: "intraday" | "delivery";
 }
 
 const DEFAULT_BALANCE = 1000000;
